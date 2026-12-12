@@ -32,7 +32,6 @@ class FakeYahoo:
 
     def Ticker(self, symbol: str):
         self.requested.append(symbol)
-        owner = self
 
         class Ticker:
             def history(self, **kwargs):

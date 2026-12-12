@@ -5,3 +5,7 @@ __pycache__/
 .env
 data/*.db
 *.log
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/

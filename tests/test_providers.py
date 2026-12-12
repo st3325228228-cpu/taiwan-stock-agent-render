@@ -1,4 +1,5 @@
 from types import SimpleNamespace
+from typing import ClassVar
 
 import pandas as pd
 
@@ -6,8 +7,8 @@ from app.providers import YFinanceProvider
 
 
 class StatementTicker:
-    info = {}
-    fast_info = {"market_cap": 1000.0, "currency": "TWD"}
+    info: ClassVar[dict] = {}
+    fast_info: ClassVar[dict] = {"market_cap": 1000.0, "currency": "TWD"}
 
     @staticmethod
     def get_income_stmt(freq="yearly"):

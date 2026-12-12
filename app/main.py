@@ -5,10 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-try:
-    from dotenv import load_dotenv
-except ImportError:  # pragma: no cover - requirements.txt includes python-dotenv
-    load_dotenv = lambda: None
+from dotenv import load_dotenv
 
 from .agent import StockAgent
 from .config import Settings
