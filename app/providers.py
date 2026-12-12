@@ -7,14 +7,13 @@ report exposes the source and freshness limitations.
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Any, Protocol
-import re
 
 import pandas as pd
 
 from .models import ToolResult, json_safe, now_utc_iso
-
 
 _SYMBOL_PATTERN = re.compile(r"^[0-9A-Z]{2,10}(\.(TW|TWO))?$")
 

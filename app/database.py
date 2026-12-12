@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import json
 import sqlite3
+from pathlib import Path
 from typing import Any
 
 from .models import AnalysisBundle, now_utc_iso
@@ -70,7 +70,10 @@ class AnalysisStore:
                     json.dumps(bundle.to_dict(), ensure_ascii=False),
                 ),
             )
-            return int(cursor.lastrowid)
+            row_id = cursor.lastrowid
+            if row_id is None:
+                raise RuntimeError("SQLite did not return a row id for the saved analysis")
+            return int(row_id)
 
     def recent_analyses(self, symbol: str, limit: int = 3) -> list[dict[str, Any]]:
         with self._connect() as conn:
