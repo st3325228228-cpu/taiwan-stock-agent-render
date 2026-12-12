@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-12T08:08:25+00:00",
+  "git": {
+    "commit": "21329e4",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "cpu_count": 6
+  },
+  "config": {
+    "mode": "mock",
+    "runs": 20,
+    "warmup": 1,
+    "symbol": "2330",
+    "question": "請綜合分析這檔股票的價格、技術面、基本面與近期新聞。",
+    "llm_enabled": false,
+    "model": "gpt-5-mini"
+  },
+  "summary": {
+    "runs": 20,
+    "ok_runs": 20,
+    "error_rate": 0.0,
+    "latency_p50_s": 0.0069,
+    "latency_p95_s": 0.0107,
+    "latency_mean_s": 0.0083,
+    "latency_min_s": 0.0063,
+    "latency_max_s": 0.0329,
+    "provider_calls_mean": 4.0,
+    "provider_calls_total": 80,
+    "provider_failures_total": 0,
+    "llm_calls_mean": 1.0,
+    "prompt_tokens_estimated_mean": 2186.0,
+    "usage_tokens_total": 0,
+    "failed_sections_total": 0,
+    "data_gaps_total": 0,
+    "section_failure_rate": 0.0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "status": "ok",
+      "latency_s": 0.0095,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "status": "ok",
+      "latency_s": 0.0067,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "status": "ok",
+      "latency_s": 0.0069,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 4,
+      "status": "ok",
+      "latency_s": 0.0066,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 5,
+      "status": "ok",
+      "latency_s": 0.0067,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 6,
+      "status": "ok",
+      "latency_s": 0.0065,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 7,
+      "status": "ok",
+      "latency_s": 0.0063,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 8,
+      "status": "ok",
+      "latency_s": 0.0067,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 9,
+      "status": "ok",
+      "latency_s": 0.0329,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 10,
+      "status": "ok",
+      "latency_s": 0.0075,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 11,
+      "status": "ok",
+      "latency_s": 0.0071,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 12,
+      "status": "ok",
+      "latency_s": 0.0071,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 13,
+      "status": "ok",
+      "latency_s": 0.007,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 14,
+      "status": "ok",
+      "latency_s": 0.0068,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 15,
+      "status": "ok",
+      "latency_s": 0.0068,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 16,
+      "status": "ok",
+      "latency_s": 0.0076,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 17,
+      "status": "ok",
+      "latency_s": 0.0069,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 18,
+      "status": "ok",
+      "latency_s": 0.0067,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 19,
+      "status": "ok",
+      "latency_s": 0.0066,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    },
+    {
+      "run": 20,
+      "status": "ok",
+      "latency_s": 0.0069,
+      "provider_calls": 4,
+      "provider_failures": 0,
+      "llm_calls": 1,
+      "prompt_chars": 4371,
+      "prompt_tokens_estimated": 2186,
+      "usage_tokens": 0,
+      "failed_sections": 0,
+      "data_gaps": 0,
+      "sections": {
+        "database": "ok",
+        "price": "ok",
+        "technical": "ok",
+        "fundamentals": "ok",
+        "news": "ok"
+      },
+      "error": null
+    }
+  ]
+}
