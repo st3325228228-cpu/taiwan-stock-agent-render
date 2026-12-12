@@ -28,7 +28,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="請綜合分析這檔股票的價格、技術面、基本面與近期新聞。",
         help="使用者問題",
     )
-    parser.add_argument("--lookback", type=int, default=365, help="分析回看天數（目前保留給擴充）")
+    parser.add_argument(
+        "--lookback",
+        type=int,
+        default=730,
+        help="分析回看天數，決定歷史資料期間（<=200 天為 6mo、<=400 為 1y、<=800 為 2y）",
+    )
     parser.add_argument("--no-llm", action="store_true", help="只使用本地模板，不呼叫 LLM")
     parser.add_argument("--mock", action="store_true", help="使用內建假資料驗證流程")
     parser.add_argument("--json", action="store_true", help="輸出完整 JSON 結果")
@@ -44,6 +49,8 @@ def main() -> int:
     llm = LLMAnalyzer(
         model=settings.llm_model,
         enabled=settings.use_llm and not args.no_llm,
+        timeout=settings.llm_timeout,
+        reasoning_effort=settings.llm_reasoning_effort,
     )
     agent = StockAgent(provider, store, llm, news_limit=settings.news_limit)
     response = agent.analyze(

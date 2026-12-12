@@ -4,7 +4,9 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --bind 0.0.0.0:$PORT web:app
+    # Data fetch + LLM synthesis regularly takes 20-35s; gunicorn's 30s default
+    # would kill the worker mid-request and return 502.
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120 web:app
     healthCheckPath: /healthz
     envVars:
       - key: USE_LLM
@@ -15,3 +17,7 @@ services:
         value: data/agent.db
       - key: NEWS_LIMIT
         value: "8"
+      - key: LLM_TIMEOUT
+        value: "45"
+      - key: MAX_QUESTION_CHARS
+        value: "500"

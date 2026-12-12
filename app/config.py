@@ -21,6 +21,9 @@ class Settings:
     use_llm: bool = True
     news_limit: int = 8
     provider: str = "yfinance"
+    llm_timeout: float = 45.0
+    llm_reasoning_effort: str = "minimal"
+    max_question_chars: int = 500
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -30,4 +33,7 @@ class Settings:
             use_llm=_as_bool(os.getenv("USE_LLM"), True),
             news_limit=max(1, int(os.getenv("NEWS_LIMIT", "8"))),
             provider=os.getenv("STOCK_DATA_PROVIDER", "yfinance").lower(),
+            llm_timeout=float(os.getenv("LLM_TIMEOUT", "45")),
+            llm_reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "minimal").strip(),
+            max_question_chars=max(50, int(os.getenv("MAX_QUESTION_CHARS", "500"))),
         )
