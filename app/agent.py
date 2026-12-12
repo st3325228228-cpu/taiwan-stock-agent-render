@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Callable
+from typing import Any
 
 from .llm import LLMAnalyzer
 from .models import AgentResponse, AnalysisBundle, AnalysisRequest, ToolResult

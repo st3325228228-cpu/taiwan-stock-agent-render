@@ -58,7 +58,7 @@ def calculate_indicators(frame: pd.DataFrame) -> dict[str, Any]:
     if len(close) < 30:
         return {
             "status": "insufficient_data",
-            "observations": int(len(close)),
+            "observations": len(close),
             "required_observations": 30,
             "indicators": {},
         }
@@ -126,8 +126,8 @@ def calculate_indicators(frame: pd.DataFrame) -> dict[str, Any]:
             "start": str(close.index[0]),
             "end": str(close.index[-1]),
             "frequency": "daily",
-            "observations": int(len(close)),
+            "observations": len(close),
             "annualization_factor": 252,
         },
     }
-    return {"status": "ok", "observations": int(len(close)), "indicators": indicators}
+    return {"status": "ok", "observations": len(close), "indicators": indicators}
