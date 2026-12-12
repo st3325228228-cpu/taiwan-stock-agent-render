@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T08:07:02+00:00",
+  "generated_at": "2026-12-12T08:10:46+00:00",
   "git": {
-    "commit": "21329e4",
-    "dirty": true
+    "commit": "83caa70",
+    "dirty": false
   },
   "environment": {
     "python": "3.12.3",
@@ -23,11 +23,11 @@
     "runs": 20,
     "ok_runs": 20,
     "error_rate": 0.0,
-    "latency_p50_s": 6.598,
-    "latency_p95_s": 7.5614,
-    "latency_mean_s": 6.6033,
-    "latency_min_s": 5.4925,
-    "latency_max_s": 7.6007,
+    "latency_p50_s": 5.8253,
+    "latency_p95_s": 7.3588,
+    "latency_mean_s": 6.0769,
+    "latency_min_s": 5.0865,
+    "latency_max_s": 7.6397,
     "provider_calls_mean": 4.0,
     "provider_calls_total": 80,
     "provider_failures_total": 20,
@@ -42,7 +42,7 @@
     {
       "run": 1,
       "status": "ok",
-      "latency_s": 6.8316,
+      "latency_s": 5.2019,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -63,7 +63,7 @@
     {
       "run": 2,
       "status": "ok",
-      "latency_s": 6.0095,
+      "latency_s": 6.7939,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -84,7 +84,7 @@
     {
       "run": 3,
       "status": "ok",
-      "latency_s": 7.4434,
+      "latency_s": 6.5412,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -105,7 +105,7 @@
     {
       "run": 4,
       "status": "ok",
-      "latency_s": 6.0008,
+      "latency_s": 5.5823,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -126,7 +126,7 @@
     {
       "run": 5,
       "status": "ok",
-      "latency_s": 5.9892,
+      "latency_s": 5.1019,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -147,7 +147,7 @@
     {
       "run": 6,
       "status": "ok",
-      "latency_s": 7.5377,
+      "latency_s": 5.0865,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -168,7 +168,7 @@
     {
       "run": 7,
       "status": "ok",
-      "latency_s": 7.5276,
+      "latency_s": 5.3135,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -189,7 +189,7 @@
     {
       "run": 8,
       "status": "ok",
-      "latency_s": 6.0759,
+      "latency_s": 5.3679,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -210,7 +210,7 @@
     {
       "run": 9,
       "status": "ok",
-      "latency_s": 5.5843,
+      "latency_s": 7.6397,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -231,7 +231,7 @@
     {
       "run": 10,
       "status": "ok",
-      "latency_s": 7.1331,
+      "latency_s": 6.8819,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -252,7 +252,7 @@
     {
       "run": 11,
       "status": "ok",
-      "latency_s": 5.4925,
+      "latency_s": 7.0624,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -273,7 +273,7 @@
     {
       "run": 12,
       "status": "ok",
-      "latency_s": 6.0259,
+      "latency_s": 6.8722,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -294,7 +294,7 @@
     {
       "run": 13,
       "status": "ok",
-      "latency_s": 6.3645,
+      "latency_s": 7.344,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -315,7 +315,7 @@
     {
       "run": 14,
       "status": "ok",
-      "latency_s": 5.7625,
+      "latency_s": 5.7556,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -336,7 +336,7 @@
     {
       "run": 15,
       "status": "ok",
-      "latency_s": 7.0335,
+      "latency_s": 5.9372,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -357,7 +357,7 @@
     {
       "run": 16,
       "status": "ok",
-      "latency_s": 7.2513,
+      "latency_s": 6.9616,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -378,7 +378,7 @@
     {
       "run": 17,
       "status": "ok",
-      "latency_s": 6.9939,
+      "latency_s": 5.8949,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -399,7 +399,7 @@
     {
       "run": 18,
       "status": "ok",
-      "latency_s": 7.5593,
+      "latency_s": 5.1067,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -420,7 +420,7 @@
     {
       "run": 19,
       "status": "ok",
-      "latency_s": 5.848,
+      "latency_s": 5.4124,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
@@ -441,7 +441,7 @@
     {
       "run": 20,
       "status": "ok",
-      "latency_s": 7.6007,
+      "latency_s": 5.6799,
       "provider_calls": 4,
       "provider_failures": 1,
       "llm_calls": 1,
