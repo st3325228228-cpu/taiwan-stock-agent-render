@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+from typing import Any
 
 from .models import AnalysisBundle, compact_json
 from .report import fallback_report
@@ -34,7 +35,9 @@ class LLMAnalyzer:
         self.max_tokens = max_tokens
         self.reasoning_effort = reasoning_effort
         self.last_error: str | None = None
-        self._client = None
+        # The client is created lazily and kept opaque so the optional OpenAI
+        # dependency is never imported at module import time.
+        self._client: Any = None
 
     def _get_client(self):
         if self._client is not None:
@@ -47,7 +50,7 @@ class LLMAnalyzer:
         try:
             from openai import OpenAI
 
-            client_kwargs = {"api_key": api_key}
+            client_kwargs: dict[str, Any] = {"api_key": api_key}
             api_base = self.api_base
             if api_base is None:
                 api_base = os.getenv("OPENAI_API_BASE") or os.getenv("OPENAI_BASE_URL")

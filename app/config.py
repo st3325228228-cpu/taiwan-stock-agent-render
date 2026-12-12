@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import os
+from dataclasses import dataclass
 
 
 def _as_bool(value: str | None, default: bool) -> bool:
@@ -26,7 +26,7 @@ class Settings:
     max_question_chars: int = 500
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             database_path=os.getenv("STOCK_AGENT_DB", "data/agent.db"),
             llm_model=os.getenv("LLM_MODEL", "gpt-5-mini"),
