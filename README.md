@@ -50,6 +50,22 @@ cp .env.example .env
 
 CLI 可由執行環境注入 `OPENAI_API_KEY` 與 `OPENAI_API_BASE`；Render 網頁介面不必保存 `OPENAI_API_KEY`，使用者可在每次分析時輸入。任何情況都不要把真正金鑰寫入程式碼或 Git。
 
+## 開發工具與品質檢查
+
+開發環境需要額外的靜態分析工具，`make install` 會一併安裝：
+
+```bash
+make install        # 建立 .venv 並安裝 requirements-dev.txt
+source .venv/bin/activate
+make lint           # ruff
+make typecheck      # mypy
+make cov            # pytest + 覆蓋率（fail-under 70%）
+make bench          # 20 次 Mock 基準測試，輸出 bench/baseline.json
+make precommit      # 在全部檔案上跑 pre-commit
+```
+
+`pre-commit install` 只需執行一次，之後每次 commit 會自動跑 ruff、mypy 與基本檔案檢查。ruff 與 mypy 的設定集中在 `pyproject.toml`，CI 與本機共用同一套規則。
+
 ## 執行
 
 ### 使用即時資料來源

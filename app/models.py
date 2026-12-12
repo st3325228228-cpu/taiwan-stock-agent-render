@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import math
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
 from typing import Any
-import json
-import math
 
 
 def now_utc_iso() -> str:
