@@ -66,6 +66,20 @@ make precommit      # 在全部檔案上跑 pre-commit
 
 `pre-commit install` 只需執行一次，之後每次 commit 會自動跑 ruff、mypy 與基本檔案檢查。ruff 與 mypy 的設定集中在 `pyproject.toml`，CI 與本機共用同一套規則。
 
+## 效能與成本基線
+
+`bench/run_benchmark.py` 量測每次分析的延遲、外部呼叫次數、prompt tokens 與錯誤率，完整方法與發現見 [`docs/baseline.md`](docs/baseline.md)。
+
+| 指標 | Mock（離線） | yfinance（真實網路） |
+|---|---:|---:|
+| P50 延遲 | 0.007 秒 | 5.825 秒 |
+| P95 延遲 | 0.011 秒 | 7.359 秒 |
+| 每次外部呼叫 | 4.00 次 | 4.00 次 |
+| 每次 prompt 估算 tokens | 2,186 | 2,908 |
+| 區塊失敗率 | 0% | 20%（新聞來源被 Yahoo 限流） |
+
+重跑：`make bench`（離線、可重現）或 `make bench-real`（需要網路）。
+
 ## 執行
 
 ### 使用即時資料來源
