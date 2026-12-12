@@ -19,9 +19,11 @@ class PriceTool:
     def __init__(self, provider: MarketDataProvider) -> None:
         self.provider = provider
 
-    def run(self, symbol: str) -> tuple[ToolResult, pd.DataFrame]:
-        result = self.provider.fetch_snapshot(symbol)
-        history = self.provider.fetch_history(symbol)
+    def run(self, symbol: str, period: str = "2y") -> tuple[ToolResult, pd.DataFrame]:
+        # One history request feeds both the snapshot and the indicators; the
+        # provider also resolves listed (.TW) versus OTC (.TWO) here.
+        history = self.provider.fetch_history(symbol, period=period)
+        result = self.provider.fetch_snapshot(symbol, history=history)
         return result, history
 
 
@@ -65,13 +67,25 @@ class DatabaseTool:
 
     name = "資料庫 Tool"
 
+    # Previous reports are prompt context, not evidence; keep them short so a
+    # few long reports cannot crowd out this run's data or inflate token cost.
+    excerpt_chars = 600
+
     def __init__(self, store: Any) -> None:
         self.store = store
 
     def load_context(self, symbol: str, limit: int = 3) -> ToolResult:
+        analyses = self.store.recent_analyses(symbol, limit)
+        for item in analyses:
+            report = item.pop("report", "") or ""
+            item["report_excerpt"] = (
+                report
+                if len(report) <= self.excerpt_chars
+                else report[: self.excerpt_chars] + "…（節錄）"
+            )
         return ToolResult(
             tool="database",
-            data={"recent_analyses": self.store.recent_analyses(symbol, limit)},
+            data={"recent_analyses": analyses, "history_requested": True},
             source="local SQLite",
         )
 
