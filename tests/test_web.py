@@ -66,8 +66,9 @@ def test_analyze_api_passes_key_only_to_current_request(monkeypatch, client):
     assert captured == {"api_key": "request-only-key", "symbol": "2330"}
 
 
-def test_healthz_returns_request_id_header(client):
-    response = client.get("/healthz", headers={"X-Request-ID": "test-123"})
+@pytest.mark.parametrize("path", ["/healthz", "/health"])
+def test_healthz_returns_request_id_header(client, path):
+    response = client.get(path, headers={"X-Request-ID": "test-123"})
 
     assert response.status_code == 200
     assert response.get_json() == {"status": "ok", "request_id": "test-123"}

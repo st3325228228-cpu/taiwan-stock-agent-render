@@ -64,7 +64,14 @@ def index() -> Any:
 
 
 @bp.get("/healthz")
+@bp.get("/health")
 def healthz() -> Any:
+    """Liveness probe.
+
+    `/healthz` is the path render.yaml and DEPLOY_RENDER.md tell the platform
+    to check; `/health` stays as an alias for monitors configured earlier.
+    Both return the same body.
+    """
     return jsonify({"status": "ok", "request_id": request_id()})
 
 
