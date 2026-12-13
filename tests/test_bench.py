@@ -3,8 +3,8 @@ from contextlib import suppress
 from pathlib import Path
 
 from app.database import AnalysisStore
+from app.domain.models import AnalysisRequest
 from app.llm import LLMAnalyzer
-from app.models import AnalysisRequest
 from app.providers import MockDataProvider
 from bench.instrumentation import CountingLLM, CountingProvider
 from bench.run_benchmark import (

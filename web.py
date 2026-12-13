@@ -10,8 +10,8 @@ from flask import Flask, jsonify, render_template, request
 from app.agent import StockAgent
 from app.config import Settings
 from app.database import AnalysisStore
+from app.domain.models import AnalysisRequest
 from app.llm import LLMAnalyzer
-from app.models import AnalysisRequest
 from app.providers import MockDataProvider, YFinanceProvider, validate_symbol
 
 app = Flask(__name__)

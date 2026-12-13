@@ -6,9 +6,9 @@ from typing import Any
 
 import pandas as pd
 
-from .models import ToolResult
+from .domain.indicators import calculate_indicators
+from .domain.models import ToolResult
 from .providers import MarketDataProvider
-from .technical import calculate_indicators
 
 
 class PriceTool:

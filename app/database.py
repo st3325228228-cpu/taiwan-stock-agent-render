@@ -7,7 +7,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from .models import AnalysisBundle, now_utc_iso
+from .domain.models import AnalysisBundle, now_utc_iso
 
 
 class AnalysisStore:

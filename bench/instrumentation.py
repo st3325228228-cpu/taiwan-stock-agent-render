@@ -12,7 +12,7 @@ from typing import Any, TypeVar
 
 import pandas as pd
 
-from app.models import AnalysisBundle, ToolResult
+from app.domain.models import AnalysisBundle, ToolResult
 
 T = TypeVar("T")
 
