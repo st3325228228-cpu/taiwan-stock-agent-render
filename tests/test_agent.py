@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from app.agent import StockAgent
-from app.database import AnalysisStore
-from app.llm import LLMAnalyzer
-from app.models import AnalysisRequest
-from app.providers import MockDataProvider
+from app.application.agent import StockAgent
+from app.domain.models import AnalysisRequest
+from app.infrastructure.database import AnalysisStore
+from app.infrastructure.llm import LLMAnalyzer
+from app.infrastructure.market import MockDataProvider
 
 
 def test_agent_runs_all_default_tools_and_persists(tmp_path: Path):

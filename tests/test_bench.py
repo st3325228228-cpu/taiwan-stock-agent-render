@@ -2,10 +2,11 @@ import json
 from contextlib import suppress
 from pathlib import Path
 
-from app.database import AnalysisStore
-from app.llm import LLMAnalyzer
-from app.models import AnalysisRequest
-from app.providers import MockDataProvider
+from app.application.agent import StockAgent
+from app.domain.models import AnalysisRequest
+from app.infrastructure.database import AnalysisStore
+from app.infrastructure.llm import LLMAnalyzer
+from app.infrastructure.market import MockDataProvider
 from bench.instrumentation import CountingLLM, CountingProvider
 from bench.run_benchmark import (
     RunRecord,
@@ -45,7 +46,7 @@ def test_counting_provider_records_failures():
 def test_counting_llm_estimates_prompt_tokens_without_api_key():
     analyzer = CountingLLM(LLMAnalyzer(enabled=False))
     provider = CountingProvider(MockDataProvider())
-    from app.agent import StockAgent
+
 
     agent = StockAgent(provider, AnalysisStore(":memory:"), analyzer)
     agent.analyze(AnalysisRequest(symbol="2330", question="請綜合分析"))

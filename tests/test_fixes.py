@@ -3,12 +3,12 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from app.agent import StockAgent
-from app.database import AnalysisStore
-from app.llm import LLMAnalyzer
-from app.models import AnalysisBundle, AnalysisRequest
-from app.providers import MockDataProvider, YFinanceProvider, validate_symbol
-from app.tools import PriceTool
+from app.application.agent import StockAgent
+from app.application.tools import PriceTool
+from app.domain.models import AnalysisBundle, AnalysisRequest
+from app.infrastructure.database import AnalysisStore
+from app.infrastructure.llm import LLMAnalyzer
+from app.infrastructure.market import MockDataProvider, YFinanceProvider, validate_symbol
 
 
 def _frame() -> pd.DataFrame:
@@ -175,9 +175,9 @@ def test_web_rejects_bad_symbol_and_long_question(monkeypatch, tmp_path):
     monkeypatch.setenv("STOCK_DATA_PROVIDER", "mock")
     monkeypatch.setenv("USE_LLM", "false")
     monkeypatch.setenv("STOCK_AGENT_DB", str(tmp_path / "agent.db"))
-    import web
+    from app.api import create_app
 
-    client = web.app.test_client()
+    client = create_app().test_client()
 
     assert client.post("/analyze", json={"symbol": "<script>"}).status_code == 422
     assert (

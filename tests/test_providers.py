@@ -3,7 +3,7 @@ from typing import ClassVar
 
 import pandas as pd
 
-from app.providers import YFinanceProvider
+from app.infrastructure.market import YFinanceProvider
 
 
 class StatementTicker:
