@@ -32,6 +32,7 @@ from app.domain.models import AnalysisRequest
 from app.infrastructure.database import AnalysisStore
 from app.infrastructure.llm import LLMAnalyzer
 from app.infrastructure.market import MockDataProvider, YFinanceProvider
+from app.infrastructure.news import build_news_source
 from bench.instrumentation import CountingLLM, CountingProvider
 
 DEFAULT_QUESTION = "請綜合分析這檔股票的價格、技術面、基本面與近期新聞。"
@@ -137,6 +138,7 @@ def run_once(
     store: AnalysisStore,
     llm: Any,
     request: AnalysisRequest,
+    news_source: Any = None,
 ) -> RunRecord:
     """Execute one full analysis and record every measurable side effect."""
     started = time.perf_counter()
@@ -146,7 +148,7 @@ def run_once(
     failed_sections = 0
     gaps = 0
     try:
-        agent = StockAgent(provider, store, llm, news_limit=8)
+        agent = StockAgent(provider, store, llm, news_limit=8, news_source=news_source)
         response = agent.analyze(request)
         sections = {
             name: str(section.get("status", "unknown"))
@@ -185,6 +187,7 @@ def benchmark(
     question: str,
     use_llm: bool,
     warmup: int = 1,
+    news_fallback: bool = False,
 ) -> dict[str, Any]:
     """Run `runs` measured analyses plus optional warm-up runs (not counted)."""
     if runs < 1:
@@ -205,19 +208,35 @@ def benchmark(
             )
             return CountingLLM(analyzer)
 
-        for _ in range(warmup):
-            run_once(0, CountingProvider(build_provider(mode)), store, make_llm(), request)
+        def make_news_source(provider: Any) -> Any:
+            if not news_fallback:
+                return None
+            return build_news_source(provider, fallback=True)
 
-        records = [
+        for _ in range(warmup):
+            warm_provider = CountingProvider(build_provider(mode))
             run_once(
-                index,
-                CountingProvider(build_provider(mode)),
+                0,
+                warm_provider,
                 store,
                 make_llm(),
                 request,
+                make_news_source(warm_provider),
             )
-            for index in range(1, runs + 1)
-        ]
+
+        records = []
+        for index in range(1, runs + 1):
+            run_provider = CountingProvider(build_provider(mode))
+            records.append(
+                run_once(
+                    index,
+                    run_provider,
+                    store,
+                    make_llm(),
+                    request,
+                    make_news_source(run_provider),
+                )
+            )
 
     return {
         "schema_version": SCHEMA_VERSION,
@@ -235,6 +254,7 @@ def benchmark(
             "symbol": symbol,
             "question": question,
             "llm_enabled": use_llm,
+            "news_fallback": news_fallback,
             "model": settings.llm_model,
         },
         "summary": summarize(records),
@@ -248,6 +268,7 @@ def format_table(result: dict[str, Any]) -> str:
     config = result["config"]
     rows = [
         ("模式", f"{config['mode']}（{config['runs']} 次，暖機 {config['warmup']} 次）"),
+        ("新聞 fallback", "開" if config.get("news_fallback") else "關"),
         ("錯誤率", f"{summary['error_rate'] * 100:.1f}%"),
         ("P50 延遲", f"{summary['latency_p50_s']:.3f} 秒"),
         ("P95 延遲", f"{summary['latency_p95_s']:.3f} 秒"),
@@ -270,6 +291,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--symbol", default="2330")
     parser.add_argument("--question", default=DEFAULT_QUESTION)
     parser.add_argument("--llm", action="store_true", help="啟用 LLM（需要 OPENAI_API_KEY）")
+    parser.add_argument(
+        "--news-fallback",
+        action="store_true",
+        help="新聞改走 TWSE／RSS fallback 鏈（W2）",
+    )
     parser.add_argument("--out", type=Path, default=None, help="輸出 JSON 路徑")
     parser.add_argument("--quiet", action="store_true", help="只輸出 JSON，不印表格")
     return parser
@@ -284,6 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         question=args.question,
         use_llm=args.llm,
         warmup=args.warmup,
+        news_fallback=args.news_fallback,
     )
     payload = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:

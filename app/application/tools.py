@@ -8,7 +8,7 @@ import pandas as pd
 
 from ..domain.indicators import calculate_indicators
 from ..domain.models import ToolResult
-from .ports import MarketDataProvider
+from .ports import MarketDataProvider, NewsSource
 
 
 class PriceTool:
@@ -54,11 +54,21 @@ class NewsSearchTool:
 
     name = "新聞搜尋 Tool"
 
-    def __init__(self, provider: MarketDataProvider, limit: int = 8) -> None:
+    def __init__(
+        self,
+        provider: MarketDataProvider,
+        limit: int = 8,
+        source: NewsSource | None = None,
+    ) -> None:
         self.provider = provider
         self.limit = limit
+        # With a source, the tool goes through the fallback chain; without one
+        # it keeps the original single-provider behaviour (offline tests, bench).
+        self.source = source
 
     def run(self, symbol: str) -> ToolResult:
+        if self.source is not None:
+            return self.source.fetch(symbol, self.limit)
         return self.provider.fetch_news(symbol, limit=self.limit)
 
 

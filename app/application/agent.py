@@ -9,7 +9,7 @@ from typing import Any
 from ..domain.models import AgentResponse, AnalysisBundle, AnalysisRequest, ToolResult
 from ..domain.symbols import normalize_tw_symbol
 from .planner import ToolPlanner
-from .ports import AnalysisRepository, MarketDataProvider, ReportGenerator
+from .ports import AnalysisRepository, MarketDataProvider, NewsSource, ReportGenerator
 from .tools import (
     DatabaseTool,
     FundamentalTool,
@@ -28,12 +28,13 @@ class StockAgent:
         store: AnalysisRepository,
         llm: ReportGenerator,
         news_limit: int = 8,
+        news_source: NewsSource | None = None,
     ) -> None:
         self.provider = provider
         self.price_tool = PriceTool(provider)
         self.technical_tool = TechnicalAnalysisTool()
         self.fundamental_tool = FundamentalTool(provider)
-        self.news_tool = NewsSearchTool(provider, limit=news_limit)
+        self.news_tool = NewsSearchTool(provider, limit=news_limit, source=news_source)
         self.database_tool = DatabaseTool(store)
         self.llm = llm
         self.planner = ToolPlanner()
