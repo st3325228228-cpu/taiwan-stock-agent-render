@@ -24,6 +24,7 @@ class Settings:
     llm_timeout: float = 45.0
     llm_reasoning_effort: str = "minimal"
     max_question_chars: int = 500
+    max_api_key_chars: int = 400
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -36,4 +37,5 @@ class Settings:
             llm_timeout=float(os.getenv("LLM_TIMEOUT", "45")),
             llm_reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "minimal").strip(),
             max_question_chars=max(50, int(os.getenv("MAX_QUESTION_CHARS", "500"))),
+            max_api_key_chars=max(20, int(os.getenv("MAX_API_KEY_CHARS", "400"))),
         )

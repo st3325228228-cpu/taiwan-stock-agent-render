@@ -15,7 +15,7 @@ import ast
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1] / "app"
-LAYERS = ("domain", "application", "infrastructure")
+LAYERS = ("domain", "application", "infrastructure", "api")
 
 
 def imported_modules(path: Path) -> set[str]:
