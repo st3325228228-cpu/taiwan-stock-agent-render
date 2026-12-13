@@ -26,12 +26,12 @@ from typing import Any
 
 import numpy as np
 
-from app.agent import StockAgent
+from app.application.agent import StockAgent
 from app.config import Settings
-from app.database import AnalysisStore
 from app.domain.models import AnalysisRequest
-from app.llm import LLMAnalyzer
-from app.providers import MockDataProvider, YFinanceProvider
+from app.infrastructure.database import AnalysisStore
+from app.infrastructure.llm import LLMAnalyzer
+from app.infrastructure.market import MockDataProvider, YFinanceProvider
 from bench.instrumentation import CountingLLM, CountingProvider
 
 DEFAULT_QUESTION = "請綜合分析這檔股票的價格、技術面、基本面與近期新聞。"

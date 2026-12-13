@@ -7,12 +7,12 @@ import json
 
 from dotenv import load_dotenv
 
-from .agent import StockAgent
+from .application.agent import StockAgent
 from .config import Settings
-from .database import AnalysisStore
 from .domain.models import AnalysisRequest
-from .llm import LLMAnalyzer
-from .providers import MockDataProvider, YFinanceProvider
+from .infrastructure.database import AnalysisStore
+from .infrastructure.llm import LLMAnalyzer
+from .infrastructure.market import MockDataProvider, YFinanceProvider
 
 
 def build_parser() -> argparse.ArgumentParser:
