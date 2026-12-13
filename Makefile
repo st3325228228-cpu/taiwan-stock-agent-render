@@ -17,6 +17,7 @@ help:
 	@echo "cov        單元測試加上覆蓋率報告"
 	@echo "bench      以 Mock provider 跑 $(RUNS) 次，輸出 bench/baseline.json"
 	@echo "bench-real 以 yfinance 跑 $(RUNS) 次（需要網路）"
+	@echo "verify     檢查已部署服務：make verify URL=https://<service>.onrender.com"
 	@echo "precommit  在全部檔案上執行 pre-commit"
 
 install:
@@ -47,6 +48,10 @@ bench-real:
 
 precommit:
 	$(BIN)/pre-commit run --all-files
+
+verify:
+	@test -n "$(URL)" || (echo "用法：make verify URL=https://<service>.onrender.com" && exit 1)
+	scripts/verify_deploy.sh $(URL)
 
 clean:
 	rm -rf .pytest_cache .ruff_cache .mypy_cache .coverage htmlcov build

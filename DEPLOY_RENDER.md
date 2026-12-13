@@ -246,6 +246,16 @@ Render 完成後會給你一個類似以下的網址：
 https://taiwan-stock-agent-xxxx.onrender.com
 ```
 
+### 0. 一鍵檢查（建議先跑）
+
+```bash
+scripts/verify_deploy.sh https://taiwan-stock-agent-xxxx.onrender.com
+```
+
+這支腳本依序確認 `/healthz`、`/health`（別名）、首頁與 `POST /analyze` 的錯誤契約，全部離線安全：最後一項用空的 JSON 觸發 400，不會真的去抓行情或呼叫 LLM。輸出 `all checks passed` 才代表這次部署的入口與錯誤格式都正確。
+
+如果回的是 `404`，代表 Render 上跑的還是舊版程式或別的服務，請到 Render 的服務頁按 **Manual Deploy → Deploy latest commit**；若 `render.yaml` 的 Blueprint 沒有連到這個 repo，改用 **New → Blueprint** 重新指向 `st3325228228-cpu/taiwan-stock-agent-render` 的 `main`。
+
 ### 1. Health Check
 
 ```bash
