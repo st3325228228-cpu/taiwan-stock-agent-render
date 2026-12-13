@@ -5,8 +5,8 @@ import pytest
 
 from app.agent import StockAgent
 from app.database import AnalysisStore
+from app.domain.models import AnalysisBundle, AnalysisRequest
 from app.llm import LLMAnalyzer
-from app.models import AnalysisBundle, AnalysisRequest
 from app.providers import MockDataProvider, YFinanceProvider, validate_symbol
 from app.tools import PriceTool
 

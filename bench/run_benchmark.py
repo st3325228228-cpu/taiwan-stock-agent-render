@@ -29,8 +29,8 @@ import numpy as np
 from app.agent import StockAgent
 from app.config import Settings
 from app.database import AnalysisStore
+from app.domain.models import AnalysisRequest
 from app.llm import LLMAnalyzer
-from app.models import AnalysisRequest
 from app.providers import MockDataProvider, YFinanceProvider
 from bench.instrumentation import CountingLLM, CountingProvider
 

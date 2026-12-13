@@ -10,8 +10,8 @@ from dotenv import load_dotenv
 from .agent import StockAgent
 from .config import Settings
 from .database import AnalysisStore
+from .domain.models import AnalysisRequest
 from .llm import LLMAnalyzer
-from .models import AnalysisRequest
 from .providers import MockDataProvider, YFinanceProvider
 
 
