@@ -13,6 +13,7 @@ from .domain.models import AnalysisRequest
 from .infrastructure.database import AnalysisStore
 from .infrastructure.llm import LLMAnalyzer
 from .infrastructure.market import MockDataProvider, YFinanceProvider
+from .infrastructure.news import build_news_source
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -49,7 +50,13 @@ def main() -> int:
         timeout=settings.llm_timeout,
         reasoning_effort=settings.llm_reasoning_effort,
     )
-    agent = StockAgent(provider, store, llm, news_limit=settings.news_limit)
+    agent = StockAgent(
+        provider,
+        store,
+        llm,
+        news_limit=settings.news_limit,
+        news_source=build_news_source(provider, fallback=settings.news_fallback),
+    )
     response = agent.analyze(
         AnalysisRequest(symbol=args.symbol, question=args.question, lookback_days=args.lookback)
     )

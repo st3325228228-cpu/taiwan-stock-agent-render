@@ -35,6 +35,15 @@ class MarketDataProvider(Protocol):
         ...
 
 
+class NewsSource(Protocol):
+    """One place news can come from (provider, TWSE, RSS)."""
+
+    name: str
+
+    def fetch(self, symbol: str, limit: int = 8) -> ToolResult:
+        ...
+
+
 class ReportGenerator(Protocol):
     """Turns structured evidence into a Markdown report."""
 

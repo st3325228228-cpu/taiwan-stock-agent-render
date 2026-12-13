@@ -25,6 +25,7 @@ class Settings:
     llm_reasoning_effort: str = "minimal"
     max_question_chars: int = 500
     max_api_key_chars: int = 400
+    news_fallback: bool = True
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -38,4 +39,5 @@ class Settings:
             llm_reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "minimal").strip(),
             max_question_chars=max(50, int(os.getenv("MAX_QUESTION_CHARS", "500"))),
             max_api_key_chars=max(20, int(os.getenv("MAX_API_KEY_CHARS", "400"))),
+            news_fallback=_as_bool(os.getenv("NEWS_FALLBACK"), True),
         )

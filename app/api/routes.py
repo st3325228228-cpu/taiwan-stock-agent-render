@@ -12,6 +12,7 @@ from ..config import Settings
 from ..infrastructure.database import AnalysisStore
 from ..infrastructure.llm import LLMAnalyzer
 from ..infrastructure.market import MockDataProvider, YFinanceProvider
+from ..infrastructure.news import build_news_source
 from .errors import ApiError, ErrorCode, request_id
 from .schemas import parse_analyze_payload
 
@@ -53,6 +54,7 @@ def build_agent(settings: Settings, api_key: str = "") -> StockAgent:
             reasoning_effort=settings.llm_reasoning_effort,
         ),
         news_limit=settings.news_limit,
+        news_source=build_news_source(provider, fallback=settings.news_fallback),
     )
 
 
