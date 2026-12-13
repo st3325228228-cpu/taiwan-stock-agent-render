@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    B[瀏覽器首頁<br/>GET /] --> W[Flask Web Service<br/>web.py]
+    B[瀏覽器首頁<br/>GET /] --> W[Flask app factory<br/>app/api]
     B --> A[POST /analyze<br/>JSON API]
     A --> P[ToolPlanner<br/>判斷需要哪些資料]
     P --> PR[股價 Tool<br/>Yahoo Finance / yfinance]
@@ -133,7 +133,7 @@ python -m app 2330 --mock --no-llm --json > result.json
 Render 部署版本提供 Flask 網頁首頁。啟動 Web Service 後，直接開啟服務網址即可看到股票代號輸入框、研究問題輸入框與排版好的 Markdown 報告。
 
 ```bash
-STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 web:app
+STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 "app.api:create_app()"
 ```
 
 在**同一台本機**開啟 <http://127.0.0.1:10000/>。如果服務跑在 Render、Manus Sandbox 或其他遠端機器，`127.0.0.1` 只會指向你目前使用瀏覽器的那台機器，請改開遠端服務提供的公開網址。
@@ -141,7 +141,7 @@ STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 web:app
 Render 的 **Start Command** 必須使用平台提供的 `$PORT`：
 
 ```bash
-gunicorn --bind 0.0.0.0:$PORT web:app
+gunicorn --bind 0.0.0.0:$PORT "app.api:create_app()"
 ```
 
 Repository 根目錄已包含 `render.yaml`，也可以在 Render 選擇 **New → Blueprint**，直接使用這份部署設定。預設使用 Free plan，避免未經確認產生費用；若要 24/7 不休眠，請在 Render Dashboard 將服務方案改成付費 instance。
@@ -189,6 +189,8 @@ curl -v http://127.0.0.1:10000/healthz
 | `USE_LLM` | `true` | 沒有單次輸入金鑰時是否啟用環境 LLM；網頁輸入金鑰會啟用該次分析 |
 | `STOCK_AGENT_DB` | `data/agent.db` | SQLite 路徑 |
 | `NEWS_LIMIT` | `8` | 最多保留的新聞數 |
+| `MAX_QUESTION_CHARS` | `500` | 問題長度上限 |
+| `MAX_API_KEY_CHARS` | `400` | 單次輸入 API key 的長度上限 |
 
 ## 永久網站的部署選擇
 

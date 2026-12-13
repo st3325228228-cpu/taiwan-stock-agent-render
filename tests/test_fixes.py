@@ -175,9 +175,9 @@ def test_web_rejects_bad_symbol_and_long_question(monkeypatch, tmp_path):
     monkeypatch.setenv("STOCK_DATA_PROVIDER", "mock")
     monkeypatch.setenv("USE_LLM", "false")
     monkeypatch.setenv("STOCK_AGENT_DB", str(tmp_path / "agent.db"))
-    import web
+    from app.api import create_app
 
-    client = web.app.test_client()
+    client = create_app().test_client()
 
     assert client.post("/analyze", json={"symbol": "<script>"}).status_code == 422
     assert (
