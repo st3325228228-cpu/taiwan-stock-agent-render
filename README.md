@@ -47,6 +47,19 @@ app/
   main.py           CLI 組合根
 ```
 
+
+## 新聞來源與降級
+
+Yahoo 的個股新聞端點常對資料中心 IP 限流（W1 量測時 20 次全部失敗），因此新聞改成三層鏈，任一層有資料就回傳，並在 `bundle.sections.news.data` 留下 `attempts`、`fallback_used` 與每筆的 `scope`。
+
+| 順序 | 來源 | 範圍 | 說明 |
+|---|---|---|---|
+| 1 | Yahoo Finance（yfinance） | 個股 | 原有的個股新聞，最完整但最不穩定 |
+| 2 | TWSE 公開資訊 | 個股 | 除權息公告與交易所消息，依代號與公司名過濾，官方資料 |
+| 3 | Yahoo 台灣股市 RSS | 市場 | 前兩層都沒有資料時的市場層級新聞，報告會標示 `scope: market` |
+
+`NEWS_FALLBACK=false` 可關閉第 2、3 層；使用 Mock provider（測試、bench）時永遠只走第 1 層，不會連網。
+
 ## 已實作功能
 
 - 支援上市與上櫃代號：`2330` 會正規化為 `2330.TW`；`6488.TWO` 可直接使用。
@@ -191,6 +204,7 @@ curl -v http://127.0.0.1:10000/healthz
 | `NEWS_LIMIT` | `8` | 最多保留的新聞數 |
 | `MAX_QUESTION_CHARS` | `500` | 問題長度上限 |
 | `MAX_API_KEY_CHARS` | `400` | 單次輸入 API key 的長度上限 |
+| `NEWS_FALLBACK` | `true` | 新聞是否啟用 TWSE／RSS 降級鏈 |
 
 ## 永久網站的部署選擇
 
