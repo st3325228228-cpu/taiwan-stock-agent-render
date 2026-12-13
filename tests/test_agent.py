@@ -2,8 +2,8 @@ from pathlib import Path
 
 from app.agent import StockAgent
 from app.database import AnalysisStore
+from app.domain.models import AnalysisRequest
 from app.llm import LLMAnalyzer
-from app.models import AnalysisRequest
 from app.providers import MockDataProvider
 
 
