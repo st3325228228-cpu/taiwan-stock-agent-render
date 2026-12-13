@@ -26,6 +26,27 @@ flowchart TD
     C[CLI: python -m app] --> P
 ```
 
+## 分層結構
+
+程式碼依「由內而外」分成四層，`tests/test_architecture.py` 會檢查相依方向，違反就讓測試失敗。
+
+| 層 | 目錄 | 職責 | 可以依賴 |
+|---|---|---|---|
+| Domain | `app/domain/` | 資料契約、代號正規化、技術指標、報告模板 | 只依賴標準函式庫與 pandas／numpy |
+| Application | `app/application/` | 工具路由、分析流程、工具封裝 | domain 與 `ports.py` 的介面 |
+| Infrastructure | `app/infrastructure/` | yfinance、SQLite、OpenAI、TWSE／RSS 等 adapter | domain 與第三方套件 |
+| API | `app/api/` | Flask app factory、Blueprint、錯誤處理、request_id | application 與 infrastructure（僅在組合根接線） |
+
+```text
+app/
+  api/              Flask app factory、health／analyze Blueprint、錯誤處理
+  application/      agent.py（流程編排）、planner.py（路由）、tools.py、ports.py
+  domain/           models.py、symbols.py、indicators.py、report.py
+  infrastructure/   market.py（yfinance／mock）、database.py、llm.py、news.py
+  config.py         環境變數設定
+  main.py           CLI 組合根
+```
+
 ## 已實作功能
 
 - 支援上市與上櫃代號：`2330` 會正規化為 `2330.TW`；`6488.TWO` 可直接使用。

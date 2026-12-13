@@ -3,12 +3,12 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from app.agent import StockAgent
-from app.database import AnalysisStore
+from app.application.agent import StockAgent
+from app.application.tools import PriceTool
 from app.domain.models import AnalysisBundle, AnalysisRequest
-from app.llm import LLMAnalyzer
-from app.providers import MockDataProvider, YFinanceProvider, validate_symbol
-from app.tools import PriceTool
+from app.infrastructure.database import AnalysisStore
+from app.infrastructure.llm import LLMAnalyzer
+from app.infrastructure.market import MockDataProvider, YFinanceProvider, validate_symbol
 
 
 def _frame() -> pd.DataFrame:

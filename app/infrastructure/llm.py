@@ -6,8 +6,8 @@ import logging
 import os
 from typing import Any
 
-from .domain.models import AnalysisBundle, compact_json
-from .domain.report import fallback_report
+from ..domain.models import AnalysisBundle, compact_json
+from ..domain.report import fallback_report
 
 logger = logging.getLogger(__name__)
 
