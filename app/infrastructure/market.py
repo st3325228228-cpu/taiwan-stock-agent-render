@@ -7,36 +7,21 @@ report exposes the source and freshness limitations.
 
 from __future__ import annotations
 
-import re
 from datetime import datetime, timezone
 from typing import Any, Protocol
 
 import pandas as pd
 
-from .models import ToolResult, json_safe, now_utc_iso
+from ..domain.models import ToolResult, json_safe, now_utc_iso
+from ..domain.symbols import normalize_tw_symbol, validate_symbol
 
-_SYMBOL_PATTERN = re.compile(r"^[0-9A-Z]{2,10}(\.(TW|TWO))?$")
-
-
-def validate_symbol(symbol: str) -> str:
-    """Reject anything that is not a plausible Taiwan ticker before it reaches the provider."""
-    value = symbol.strip().upper()
-    if not value:
-        raise ValueError("股票代號不可為空")
-    if not _SYMBOL_PATTERN.match(value):
-        raise ValueError(
-            f"股票代號格式不正確：{symbol}；範例：2330、6488.TWO、2330.TW"
-        )
-    return value
-
-
-def normalize_tw_symbol(symbol: str) -> str:
-    """Normalize a Taiwan listed/OTC code to a Yahoo-style symbol."""
-    value = validate_symbol(symbol)
-    if value.isdigit():
-        return f"{value}.TW"
-    return value
-
+__all__ = [
+    "MarketDataProvider",
+    "MockDataProvider",
+    "YFinanceProvider",
+    "normalize_tw_symbol",
+    "validate_symbol",
+]
 
 class MarketDataProvider(Protocol):
     """Minimal provider contract used by the tools and tests."""

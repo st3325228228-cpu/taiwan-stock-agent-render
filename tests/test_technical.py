@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from app.technical import calculate_indicators, rsi_wilder, sma
+from app.domain.indicators import calculate_indicators, rsi_wilder, sma
 
 
 def _fixed_close(periods: int = 40) -> pd.Series:

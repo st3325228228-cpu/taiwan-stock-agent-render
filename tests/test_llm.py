@@ -1,7 +1,7 @@
 import sys
 import types
 
-from app.llm import LLMAnalyzer
+from app.infrastructure.llm import LLMAnalyzer
 
 
 def test_explicit_empty_key_does_not_fall_back_to_environment(monkeypatch):

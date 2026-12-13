@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    B[瀏覽器首頁<br/>GET /] --> W[Flask Web Service<br/>web.py]
+    B[瀏覽器首頁<br/>GET /] --> W[Flask app factory<br/>app/api]
     B --> A[POST /analyze<br/>JSON API]
     A --> P[ToolPlanner<br/>判斷需要哪些資料]
     P --> PR[股價 Tool<br/>Yahoo Finance / yfinance]
@@ -25,6 +25,40 @@ flowchart TD
     H[GET /healthz] --> W
     C[CLI: python -m app] --> P
 ```
+
+## 分層結構
+
+程式碼依「由內而外」分成四層，`tests/test_architecture.py` 會檢查相依方向，違反就讓測試失敗。
+
+| 層 | 目錄 | 職責 | 可以依賴 |
+|---|---|---|---|
+| Domain | `app/domain/` | 資料契約、代號正規化、技術指標、報告模板 | 只依賴標準函式庫與 pandas／numpy |
+| Application | `app/application/` | 工具路由、分析流程、工具封裝 | domain 與 `ports.py` 的介面 |
+| Infrastructure | `app/infrastructure/` | yfinance、SQLite、OpenAI、TWSE／RSS 等 adapter | domain 與第三方套件 |
+| API | `app/api/` | Flask app factory、Blueprint、錯誤處理、request_id | application 與 infrastructure（僅在組合根接線） |
+
+```text
+app/
+  api/              Flask app factory、health／analyze Blueprint、錯誤處理
+  application/      agent.py（流程編排）、planner.py（路由）、tools.py、ports.py
+  domain/           models.py、symbols.py、indicators.py、report.py
+  infrastructure/   market.py（yfinance／mock）、database.py、llm.py、news.py
+  config.py         環境變數設定
+  main.py           CLI 組合根
+```
+
+
+## 新聞來源與降級
+
+Yahoo 的個股新聞端點常對資料中心 IP 限流（W1 量測時 20 次全部失敗），因此新聞改成三層鏈，任一層有資料就回傳，並在 `bundle.sections.news.data` 留下 `attempts`、`fallback_used` 與每筆的 `scope`。
+
+| 順序 | 來源 | 範圍 | 說明 |
+|---|---|---|---|
+| 1 | Yahoo Finance（yfinance） | 個股 | 原有的個股新聞，最完整但最不穩定 |
+| 2 | TWSE 公開資訊 | 個股 | 除權息公告與交易所消息，依代號與公司名過濾，官方資料 |
+| 3 | Yahoo 台灣股市 RSS | 市場 | 前兩層都沒有資料時的市場層級新聞，報告會標示 `scope: market` |
+
+`NEWS_FALLBACK=false` 可關閉第 2、3 層；使用 Mock provider（測試、bench）時永遠只走第 1 層，不會連網。
 
 ## 已實作功能
 
@@ -112,7 +146,7 @@ python -m app 2330 --mock --no-llm --json > result.json
 Render 部署版本提供 Flask 網頁首頁。啟動 Web Service 後，直接開啟服務網址即可看到股票代號輸入框、研究問題輸入框與排版好的 Markdown 報告。
 
 ```bash
-STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 web:app
+STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 "app.api:create_app()"
 ```
 
 在**同一台本機**開啟 <http://127.0.0.1:10000/>。如果服務跑在 Render、Manus Sandbox 或其他遠端機器，`127.0.0.1` 只會指向你目前使用瀏覽器的那台機器，請改開遠端服務提供的公開網址。
@@ -120,7 +154,7 @@ STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 web:app
 Render 的 **Start Command** 必須使用平台提供的 `$PORT`：
 
 ```bash
-gunicorn --bind 0.0.0.0:$PORT web:app
+gunicorn --bind 0.0.0.0:$PORT "app.api:create_app()"
 ```
 
 Repository 根目錄已包含 `render.yaml`，也可以在 Render 選擇 **New → Blueprint**，直接使用這份部署設定。預設使用 Free plan，避免未經確認產生費用；若要 24/7 不休眠，請在 Render Dashboard 將服務方案改成付費 instance。
@@ -168,6 +202,9 @@ curl -v http://127.0.0.1:10000/healthz
 | `USE_LLM` | `true` | 沒有單次輸入金鑰時是否啟用環境 LLM；網頁輸入金鑰會啟用該次分析 |
 | `STOCK_AGENT_DB` | `data/agent.db` | SQLite 路徑 |
 | `NEWS_LIMIT` | `8` | 最多保留的新聞數 |
+| `MAX_QUESTION_CHARS` | `500` | 問題長度上限 |
+| `MAX_API_KEY_CHARS` | `400` | 單次輸入 API key 的長度上限 |
+| `NEWS_FALLBACK` | `true` | 新聞是否啟用 TWSE／RSS 降級鏈 |
 
 ## 永久網站的部署選擇
 

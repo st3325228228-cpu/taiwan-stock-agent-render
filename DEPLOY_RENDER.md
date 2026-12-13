@@ -86,7 +86,7 @@ python -m app 2330 --mock --no-llm
 ### 4. 本機啟動 HTTP API
 
 ```bash
-STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 web:app
+STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 "app.api:create_app()"
 ```
 
 另一個終端測試：
@@ -192,7 +192,7 @@ Repository 根目錄已包含 `render.yaml`。在 Render Dashboard 選擇 **New 
 | **Branch** | `main` |
 | **Language / Runtime** | `Python 3`（若介面顯示 Python 即可） |
 | **Build Command** | `pip install -r requirements.txt` |
-| **Start Command** | `gunicorn --bind 0.0.0.0:$PORT web:app` |
+| **Start Command** | `gunicorn --bind 0.0.0.0:$PORT "app.api:create_app()"` |
 | **Instance Type / Plan** | `Free` |
 | **Health Check Path** | `/healthz`（如果介面提供此欄位） |
 
@@ -313,7 +313,7 @@ Render 官方把 Free instance 定位為測試、興趣專案與預覽用途；�
 確認 Start Command 完全是：
 
 ```bash
-gunicorn --bind 0.0.0.0:$PORT web:app
+gunicorn --bind 0.0.0.0:$PORT "app.api:create_app()"
 ```
 
 不要使用原本的：
@@ -351,7 +351,7 @@ gunicorn>=23,<24
 若要分辨是不是行情網路問題，可在本機先用：
 
 ```bash
-STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 web:app
+STOCK_DATA_PROVIDER=mock USE_LLM=false gunicorn --bind 0.0.0.0:10000 "app.api:create_app()"
 ```
 
 ### 金鑰或費用疑慮
