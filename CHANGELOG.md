@@ -12,10 +12,17 @@
 - W1：`pyproject.toml` 加入 ruff、mypy、pytest-cov 設定
 - W1：`.github/PULL_REQUEST_TEMPLATE.md` 與 `docs/weekly/W1.md`
 - `LLMAnalyzer` 記錄 `last_prompt_chars` 與 `last_usage`，作為成本觀測基礎
+- W2：四層架構（domain／application／infrastructure／api）與 `tests/test_architecture.py`
+- W2：`app/application/ports.py`（MarketDataProvider、ReportGenerator、AnalysisRepository、NewsSource）
+- W2：Flask app factory、Blueprint、`ErrorCode`／`ApiError` 與 `request_id` 中介層
+- W2：新聞三層降級鏈（Yahoo → TWSE → Yahoo 台灣 RSS）與 `NEWS_FALLBACK` 開關
+- W2：`bench/run_benchmark.py --news-fallback`
 
 ### Changed
 
 - `app/main.py` 直接匯入 `python-dotenv`，移除多餘的匯入保護
+- `web.py` 改為 `app.api:create_app()` 的 WSGI shim；`render.yaml` Start Command 更新
+- 錯誤回應統一為 `{error, code, request_id}`，並回傳 `X-Request-ID` header
 - `AnalysisStore.save_analysis()` 對缺少 `lastrowid` 的情況明確拋錯
 
 ### Fixed
