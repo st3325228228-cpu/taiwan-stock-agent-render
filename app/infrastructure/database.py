@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +24,7 @@ class AnalysisStore:
         return sqlite3.connect(self.path.as_posix(), check_same_thread=False)
 
     def _initialize(self) -> None:
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             conn.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS analyses (
@@ -49,14 +50,14 @@ class AnalysisStore:
             )
 
     def save_snapshot(self, symbol: str, tool: str, payload: dict[str, Any]) -> None:
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             conn.execute(
                 "INSERT INTO snapshots(symbol, created_at, tool, payload_json) VALUES (?, ?, ?, ?)",
                 (symbol, now_utc_iso(), tool, json.dumps(payload, ensure_ascii=False)),
             )
 
     def save_analysis(self, bundle: AnalysisBundle, report: str) -> int:
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             cursor = conn.execute(
                 """
                 INSERT INTO analyses(symbol, question, created_at, report, bundle_json)
@@ -76,7 +77,7 @@ class AnalysisStore:
             return int(row_id)
 
     def recent_analyses(self, symbol: str, limit: int = 3) -> list[dict[str, Any]]:
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             rows = conn.execute(
                 """
                 SELECT id, symbol, question, created_at, report
